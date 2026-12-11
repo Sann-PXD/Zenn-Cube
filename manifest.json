@@ -1,0 +1,13 @@
+{
+  "name": "Zenn Cube",
+  "short_name": "Zenn Cube",
+  "description": "Timer rubik 3x3, solver, dan rumus CFOP",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d11",
+  "theme_color": "#0b0d11",
+  "icons": [{ "src": "logo.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any" }]
+}

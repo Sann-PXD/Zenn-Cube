@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zenn Cube</title>
+<meta name="description" content="Timer rubik 3x3, solver, dan rumus CFOP lengkap">
+<meta name="theme-color" content="#f3f5f8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wallpaper" aria-hidden="true"></div>
+
+<div id="splash" role="button" tabindex="0">
+  <img src="logo.png" alt="">
+  <h1>Zenn Cube</h1>
+  <p>Ketuk untuk mulai</p>
+  <small>by Zenn</small>
+</div>
+
+<div id="app">
+  <header>
+    <img src="logo.png" alt="">
+    <strong>Zenn Cube</strong>
+    <button class="icon" id="musicBtn" aria-label="Musik nyala atau mati"></button>
+  </header>
+
+  <main>
+    <section id="v-timer" class="view">
+      <div id="scramble" class="panel" aria-live="polite"></div>
+      <div class="tools">
+        <button class="pb" data-act="tab" data-tab="history">PB <b id="pb">-</b></button>
+        <button class="icon" data-act="shuffle" aria-label="Acak scramble baru"></button>
+        <button class="icon" data-act="custom" aria-label="Tulis scramble sendiri"></button>
+      </div>
+      <div id="pad">
+        <div class="center">
+          <div id="digits" aria-label="Waktu"></div>
+          <div id="hint"></div>
+          <div id="penalty" hidden>
+            <button data-act="plus2">+2</button>
+            <button data-act="dnf">DNF</button>
+            <button data-act="delLast">Hapus</button>
+          </div>
+          <div id="avg"></div>
+        </div>
+        <div class="corner">
+          <table id="mini"></table>
+          <div id="preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-history" class="view" hidden></section>
+
+    <section id="v-solver" class="view" hidden>
+      <div class="seg scroll" id="modes"></div>
+      <p class="muted" id="modeInfo"></p>
+      <p class="hold">Pegang rubik: <b>kuning di atas</b>, <b>hijau di depan</b>.
+        <button class="link" data-act="howto">Cara mengisi</button></p>
+      <div id="palette"></div>
+      <div id="net" class="panel"></div>
+      <div class="row">
+        <button data-act="sUndo">Undo</button>
+        <button data-act="sClear">Kosongkan</button>
+        <button data-act="sDemo">Contoh acak</button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="v-algs" class="view" hidden>
+      <div class="seg" id="algTabs"></div>
+      <p class="muted">Kuning di atas. Bagian bawah gambar = sisi yang menghadap kamu. Ketuk kartu untuk memperbesar.</p>
+      <div id="algList"></div>
+    </section>
+
+    <section id="v-settings" class="view" hidden></section>
+  </main>
+
+  <nav>
+    <button data-act="tab" data-tab="timer"><i data-icon="timer"></i>Timer</button>
+    <button data-act="tab" data-tab="history"><i data-icon="history"></i>Riwayat</button>
+    <button data-act="tab" data-tab="solver"><i data-icon="cube"></i>Solver</button>
+    <button data-act="tab" data-tab="algs"><i data-icon="book"></i>Rumus</button>
+    <button data-act="tab" data-tab="settings"><i data-icon="gear"></i>Setelan</button>
+  </nav>
+</div>
+
+<div id="sheet" hidden>
+  <div class="backdrop" data-act="close"></div>
+  <div class="box" role="dialog" aria-modal="true">
+    <div class="head"><h2 id="sheetTitle"></h2><button class="icon" data-act="close" aria-label="Tutup"></button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="cube.js"></script>
+<script src="algs.js"></script>
+<script src="solver.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
