@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Nomor versi diisi otomatis oleh workflow GitHub
+def vc = (project.findProperty('vc') ?: '1').toString().toInteger()
+def vn = (project.findProperty('vn') ?: '1.0.0').toString()
+
+android {
+    namespace 'com.zenn.cube'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.zenn.cube'
+        minSdk 24
+        targetSdk 34
+        versionCode vc
+        versionName vn
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('zenn-cube.keystore')
+            storePassword 'zenncube'
+            keyAlias 'zenncube'
+            keyPassword 'zenncube'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
